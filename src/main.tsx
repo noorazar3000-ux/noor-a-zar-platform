@@ -18,6 +18,7 @@ import Payment from './pages/Payment';
 import Dashboard from './pages/Dashboard';
 import Terms from './pages/Terms';
 import About from './pages/About';
+import Impact from './pages/Impact'; // 2026 Institutional Addition
 
 // 🎨 Styles
 import './style.css';
@@ -151,6 +152,7 @@ const AppContent = () => {
     { name: 'Registry', path: '/' },
     { name: 'Protocol', path: '/about' },
     { name: 'Audit', path: '/status' },
+    { name: 'Impact', path: '/impact' }, // Restored missing 2026 page
     { name: 'Slots', path: '/draws' },
     { name: 'Winners', path: '/winners' }
   ];
@@ -184,7 +186,7 @@ const AppContent = () => {
             <div className="w-1.5 h-6 bg-yellow-500 rounded-full scale-y-50 group-hover:scale-y-100 transition-all duration-500"></div>
             <div className="w-1.5 h-6 bg-white/20 rounded-full scale-y-100 group-hover:bg-yellow-500/50 transition-all duration-500"></div>
           </div>
-          <span className="uppercase tracking-[0.2em] text-white">NOOR-A-<span className="text-yellow-500">ZAR</span></span>
+          <span className="uppercase tracking-[0.2em] text-white">NOOR-E-<span className="text-yellow-500">ZAR</span></span>
         </Link>
         
         <div className="flex items-center gap-14">
@@ -220,7 +222,7 @@ const AppContent = () => {
       <div className="lg:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-[400px]">
         <div className="bg-[#0d0f13]/90 backdrop-blur-4xl border border-white/[0.08] rounded-[2.5rem] px-8 py-5 flex items-center justify-between shadow-[0_40px_80px_rgba(0,0,0,0.9)]">
           <Link to="/" className="text-2xl font-black italic text-white tracking-tighter">
-            N<span className="text-yellow-500">A</span>
+            N<span className="text-yellow-500">E</span>Z
           </Link>
           <div className="flex items-center gap-6">
             {userMobile && <div className="w-2 h-2 bg-yellow-500 rounded-full animate-ping"></div>}
@@ -266,6 +268,7 @@ const AppContent = () => {
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
             <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
             <Route path="/status" element={<PageWrapper><Status /></PageWrapper>} />
+            <Route path="/impact" element={<PageWrapper><Impact /></PageWrapper>} />
             <Route path="/draws" element={<PageWrapper><Draws /></PageWrapper>} />
             <Route path="/register" element={<PageWrapper><Register /></PageWrapper>} />
             <Route path="/winners" element={<PageWrapper><Winners /></PageWrapper>} />
@@ -285,10 +288,10 @@ const AppContent = () => {
           </h4>
           
           <div className="flex flex-wrap justify-center gap-x-12 md:gap-x-20 gap-y-6 mb-20">
-            {["About", "Draws", "Winners", "Terms"].map((item) => (
+            {["About", "Impact", "Draws", "Winners", "Terms"].map((item) => (
               <Link 
                 key={item}
-                to={`/${item.toLowerCase()}`} 
+                to={item === "Draws" ? "/draws" : `/${item.toLowerCase()}`} 
                 className="text-[9px] md:text-[10px] font-black text-gray-700 hover:text-yellow-500 transition-all italic uppercase tracking-[0.6em]"
               >
                 {item === "Draws" ? "Welfare Slots" : item}
@@ -312,6 +315,7 @@ const AppContent = () => {
   );
 };
 
+// 🛡️ Root Mounting Protocol
 const App = () => <AppContent />;
 
 const rootElement = document.getElementById('root');
